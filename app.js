@@ -30,7 +30,7 @@ common:{
 '.story p':['Picture the process: the ground is prepared, machinery gets to work, foundations take shape and the structure begins to rise. A visual story of work that transforms a space.'],
 '.story .btn':['See our vision ↗'],
 '.blueprint-label':['PROCESS · PRECISION · RESULTS'],
-'.section .arrow-link':['View all projects ↗'],
+'.section-head .arrow-link':['View all projects ↗'],
 '.project-info h3':['Urban infrastructure','Power on site'],
 '.project-info p':['PROJECT CONCEPT','MACHINERY · EARTHMOVING'],
 '.feature-inner span':['Planning','Engineering','Execution','Delivery']
@@ -76,7 +76,9 @@ common:{
 '.form label':[],
 '.form input':[],
 '.form textarea':['Briefly describe your project...'],
-'.form button':['Send test inquiry ↗']
+'.form button':['Send test inquiry ↗'],
+'.footer-inner>div>p':['Concept demonstration of a construction company.'],
+'.footer-inner>p':['© 2026 CONSTRUEJEMPLO<br>Concept design · Illustrative images']
 }
 };
 const file=location.pathname.split('/').pop()||'index.html';
