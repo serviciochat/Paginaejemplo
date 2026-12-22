@@ -3,13 +3,13 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 const chat=document.querySelector('.chat-panel'),launch=document.querySelector('.chat-launch');if(launch&&chat){launch.addEventListener('click',()=>chat.classList.toggle('open'));document.querySelector('.chat-close').addEventListener('click',()=>chat.classList.remove('open'));const form=document.querySelector('.chat-input'),input=form.querySelector('input'),messages=document.querySelector('.chat-messages');function add(text,who){const b=document.createElement('div');b.className='bubble '+(who||'');b.textContent=text;messages.appendChild(b);messages.scrollTop=messages.scrollHeight}form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';setTimeout(()=>{const t=q.toLowerCase();let a='¡Con gusto! Cuéntame si necesitas información sobre obras civiles, movimiento de tierra, maquinaria o una propuesta de construcción.';if(/maquin|excav|retro|tractor/.test(t))a='En nuestra sección Maquinaria puedes explorar equipos de excavación, carga y movimiento de tierra. ¿Qué tipo de trabajo necesitas realizar?';else if(/servicio|obra|constru/.test(t))a='Podemos orientarte sobre obras civiles, excavación, vialidad, estructuras y movimiento de tierra. Dime en qué estado de Venezuela se encuentra tu proyecto.';else if(/precio|cotiz|presupuesto/.test(t))a='Para preparar una cotización de demostración necesitamos tipo de obra, ubicación, dimensiones aproximadas y plazo estimado.';else if(/venezuela|estado|ubic/.test(t))a='Este sitio es una demostración conceptual enfocada en Venezuela. Indícame el estado o ciudad de tu proyecto para orientarte mejor.';add(a,'')},450)});}
 const translations={
 common:{
-'.brand small':['ENGINEERING · CONSTRUCTION','BUILDING WITH VISION'],
+'.brand small':['CONSTRUCTION · VISION FOR THE FUTURE','BUILDING WITH VISION'],
 '.navlinks a':['Home','Services','Projects','Machinery','Contact'],
 '.nav-cta':['Request a proposal ↗'],
 '.chat-head b':['ENG. ANDRÉS'],
 '.chat-head small':['Project advisor · Online'],
 '.chat-messages .bubble':['Hello! I’m Andrés, your project advisor. What kind of project do you have in mind?'],
-'.chat-input input':['Type your question...']
+'.chat-input input':[]
 },
 'index.html':{
 '.hero-content .eyebrow':['CONSTRUCTION · A VISION FOR THE FUTURE'],
@@ -73,8 +73,8 @@ common:{
 '.contact-card .eyebrow':['Contact'],
 '.contact-card h3':['TELL US<br>YOUR IDEA.'],
 '.contact-card p':['Share a few initial details about your project. A virtual advisor can guide you through the next steps.','<b style="color:var(--yellow)">Scope:</b> Venezuela','<b style="color:var(--yellow)">Specialty:</b> Civil works, excavation and infrastructure','Fictional brand and contact details for demonstration.'],
-'.form label':['Name','Email address','State / city','Project type','Tell us more'],
-'.form input':['Your name','name@example.com'],
+'.form label':[],
+'.form input':[],
 '.form textarea':['Briefly describe your project...'],
 '.form button':['Send test inquiry ↗']
 }
@@ -90,6 +90,10 @@ function applyLanguage(lang){
    const nodes=document.querySelectorAll(selector);
    nodes.forEach((node,i)=>{if(values[i]!==undefined){if(!node.dataset.esHtml)node.dataset.esHtml=node.innerHTML;node.innerHTML=values[i]}});
   }
+  const chatInput=document.querySelector('.chat-input input');if(chatInput){if(!chatInput.dataset.esPlaceholder)chatInput.dataset.esPlaceholder=chatInput.placeholder;chatInput.placeholder='Type your question...';chatInput.setAttribute('aria-label','Type your question');}
+  const formLabels=document.querySelectorAll('.form label');const labelNames=['Name','Email address','State / city','Project type','Tell us more'];formLabels.forEach((label,i)=>{if(!label.dataset.esLabel)label.dataset.esLabel=label.firstChild.textContent;label.firstChild.textContent=labelNames[i]||label.firstChild.textContent;});
+  const formInputs=document.querySelectorAll('.form input');const inputNames=['Your name','name@example.com'];formInputs.forEach((el,i)=>{if(!el.dataset.esPlaceholder)el.dataset.esPlaceholder=el.placeholder;el.placeholder=inputNames[i]||el.placeholder;});
+  const formArea=document.querySelector('.form textarea');if(formArea){if(!formArea.dataset.esPlaceholder)formArea.dataset.esPlaceholder=formArea.placeholder;formArea.placeholder='Briefly describe your project...';}
   const opts=document.querySelectorAll('.form select');
   if(file==='contacto.html'&&opts.length>=2){
    const first=opts[0],second=opts[1];
@@ -102,6 +106,10 @@ function applyLanguage(lang){
   document.title=({ 'index.html':'Building the Future | CONSTRUEJEMPLO','servicios.html':'Services | CONSTRUEJEMPLO','proyectos.html':'Projects | CONSTRUEJEMPLO','maquinaria.html':'Machinery | CONSTRUEJEMPLO','contacto.html':'Contact | CONSTRUEJEMPLO'})[file]||document.title;
  }else{
   document.querySelectorAll('[data-es-html]').forEach(node=>{node.innerHTML=node.dataset.esHtml;delete node.dataset.esHtml});
+  const chatInput=document.querySelector('.chat-input input');if(chatInput&&chatInput.dataset.esPlaceholder){chatInput.placeholder=chatInput.dataset.esPlaceholder;chatInput.setAttribute('aria-label',chatInput.dataset.esPlaceholder);delete chatInput.dataset.esPlaceholder;}
+  document.querySelectorAll('.form label[data-es-label]').forEach(label=>{label.firstChild.textContent=label.dataset.esLabel;delete label.dataset.esLabel;});
+  document.querySelectorAll('.form input[data-es-placeholder],.form textarea[data-es-placeholder]').forEach(el=>{el.placeholder=el.dataset.esPlaceholder;delete el.dataset.esPlaceholder;});
+
   document.querySelectorAll('.form select option[data-es-text]').forEach(o=>{o.textContent=o.dataset.esText;delete o.dataset.esText});
   const form=document.querySelector('.form');if(form)form.setAttribute('onsubmit',"event.preventDefault();alert('Gracias. Este formulario es una demostración y no envía información.');");
   document.title=({ 'index.html':'Construimos el futuro | CONSTRUEJEMPLO','servicios.html':'Servicios | CONSTRUEJEMPLO','proyectos.html':'Proyectos | CONSTRUEJEMPLO','maquinaria.html':'Maquinaria | CONSTRUEJEMPLO','contacto.html':'Contacto | CONSTRUEJEMPLO'})[file]||document.title;
